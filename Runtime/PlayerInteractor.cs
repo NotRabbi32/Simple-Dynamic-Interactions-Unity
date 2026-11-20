@@ -56,14 +56,15 @@ namespace Rabbi32.SimpleDynamicInteractions
             if (ReferenceEquals(_lookingAt, interactable)) return;
             _lookingAt?.OnLookAway();
             _lookingAt = interactable;
+            
             if (_lookingAt != null)
             {
-                _lookingAt.OnLookAt();
-                prompt.Show(_lookingAt);
+                _lookingAt?.OnLookAt();
+                prompt?.Show(_lookingAt);
             }
             else
             {
-                prompt.Hide();
+                prompt?.Hide();
             }
         }
 
