@@ -12,7 +12,7 @@ namespace Rabbi32.SimpleDynamicInteractions
         [SerializeField] public bool isEnabled = true;
 
         [Space(10)] [Header("Outline Settings")] 
-        [SerializeField] public bool useOutLine = true;
+        [SerializeField] public bool useOutline = true;
         [SerializeField] private Color outlineColor = Color.black;
         [SerializeField] private float outlineWidth = 7f;
 
@@ -61,7 +61,7 @@ namespace Rabbi32.SimpleDynamicInteractions
             
             onLookAt?.Invoke();
 
-            if (!useOutLine) return;
+            if (!useOutline) return;
             _outline.enabled = true;
         }
 
@@ -69,7 +69,7 @@ namespace Rabbi32.SimpleDynamicInteractions
             
             onLookAway?.Invoke();
             
-            if (!useOutLine) return;
+            if (!useOutline) return;
             _outline.enabled = false;
         }
     }
