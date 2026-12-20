@@ -9,13 +9,14 @@ namespace Rabbi32.SimpleDynamicInteractions
     {
         [Header("Interact Settings")] 
         [SerializeField] private string displayName = "Interact";
-        [SerializeField] private bool isEnabled = true;
+        [SerializeField] public bool isEnabled = true;
 
         [Space(10)] [Header("Outline Settings")] 
+        [SerializeField] public bool useOutLine = true;
         [SerializeField] private Color outlineColor = Color.black;
         [SerializeField] private float outlineWidth = 7f;
 
-        [Space(10)] 
+        [Space(10)]
         [Header("Interaction Events")] 
         [Tooltip("Called when Interact button is pressed")]
         [SerializeField] private UnityEvent onInteractStarted;
@@ -33,8 +34,7 @@ namespace Rabbi32.SimpleDynamicInteractions
         public bool CanInteract() => isEnabled;
         private Outline _outline;
         
-        private void Start()
-        {
+        private void Start() {
             _outline = gameObject.AddComponent<Outline>();
             _outline.OutlineMode = Outline.Mode.OutlineVisible;
             _outline.OutlineColor = outlineColor;
@@ -42,34 +42,37 @@ namespace Rabbi32.SimpleDynamicInteractions
             _outline.enabled = false;
         }
 
-        public void Interact(InputAction.CallbackContext ctx)
-        {
-            if (ctx.started)
-            {
+        public void Interact(InputAction.CallbackContext ctx) {
+            
+            if (ctx.started) {
                 onInteractStarted?.Invoke();
             }
 
-            if (ctx.performed)
-            {
+            if (ctx.performed) {
                 onInteractPreformed?.Invoke();
             }
 
-            if (ctx.canceled)
-            {
+            if (ctx.canceled) {
                 onInteractCanceled?.Invoke();
             }
         }
 
-        public void OnLookAt()
-        {
+        public void OnLookAt() {
+            
             onLookAt?.Invoke();
+
+            if (!useOutLine) return;
             _outline.enabled = true;
         }
 
-        public void OnLookAway()
-        {
+        public void OnLookAway() {
+            
             onLookAway?.Invoke();
+            
+            if (!useOutLine) return;
             _outline.enabled = false;
         }
     }
+    
+    
 }
