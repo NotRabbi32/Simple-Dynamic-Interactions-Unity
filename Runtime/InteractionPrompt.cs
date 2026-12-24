@@ -18,7 +18,7 @@ namespace Rabbi32.SimpleDynamicInteractions
 
         private void Awake()
         {
-            _cam = Camera.main is null ? FindFirstObjectByType<Camera>() : Camera.main;
+            _cam = Camera.main is null ? FindAnyObjectByType<Camera>() : Camera.main;
             _labelRect = label.rectTransform;
             _canvas = label.GetComponentInParent<Canvas>();
             _canvasRect = _canvas.GetComponent<RectTransform>();
