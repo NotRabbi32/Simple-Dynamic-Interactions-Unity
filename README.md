@@ -56,3 +56,7 @@ Enjoy the Asset :)
 [![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)](https://github.com/NotRabbi32)[![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?&logo=discord&logoColor=white)](https://discord.gg/K5wFNRcjmd)
 [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://www.youtube.com/channel/UCAl0AvFlBxxFjB2WPSWoMFA)
 [![Support me on Patreon](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fshieldsio-patreon.vercel.app%2Fapi%3Fusername%3DRabbi32%26type%3Dpatrons&style=flat)](https://patreon.com/Rabbi32)
+
+## Additional Assets
+
+[Active Ragdoll Wizard](https://github.com/NotRabbi32/Active-Ragdoll-Wizard-Unity)
